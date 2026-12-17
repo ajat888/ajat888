@@ -25,7 +25,7 @@
             color: #fff;
             overflow-x: hidden;
         }
-        /* Background Dots Pattern seperti Referensi */
+        /* Pola titik latar belakang */
         .bg-dots {
             background-image: radial-gradient(#333 1px, transparent 1px);
             background-size: 30px 30px;
@@ -33,7 +33,7 @@
         .text-gradient {
     background: linear-gradient(to right, #4ade80, #3b82f6);
     -webkit-background-clip: text;
-    background-clip: text; /* ← TAMBAHKAN BARIS INI */
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
         ::-webkit-scrollbar { width: 8px; }
@@ -53,9 +53,10 @@
         .img-container:hover img {
             transform: scale(1.05);
         }
-      /* Navbar: layout dibuat langsung di CSS, tidak bergantung pada Tailwind CDN */
+      /* Navbar: layout ditulis di CSS agar tidak bergantung pada Tailwind CDN */
 html { overflow-x: hidden; }
 .site-nav {
+    transition: transform 0.3s ease;
     position: fixed;
     top: 0;
     left: 0;
@@ -95,14 +96,44 @@ html { overflow-x: hidden; }
     flex: 0 0 auto;
     white-space: nowrap;
 }
+.site-nav-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    margin-left: 8px;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+}
+.site-nav-mobile {
+    display: none;
+    border-top: 1px solid #1f2937;
+    padding: 8px 16px 16px;
+    background: rgba(0, 0, 0, 0.95);
+}
+.site-nav-mobile.is-open { display: block; }
+.site-nav-mobile a {
+    display: block;
+    padding: 12px 0;
+    color: #9ca3af;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+.site-nav-mobile a:hover { color: #fff; }
+@media (min-width: 768px) {
+    .site-nav-menu-btn, .site-nav-mobile { display: none !important; }
+}
 @media (min-width: 640px) {
     .site-nav-inner { padding: 16px 24px; }
     .site-nav-logo { font-size: 1.5rem; }
 }
-      .site-nav {
-    transition: transform 0.3s ease;
-}
-    </style>
+          </style>
 </head>
 <body class="bg-dots antialiased selection:bg-green-500 selection:text-black">
 
@@ -120,6 +151,16 @@ html { overflow-x: hidden; }
         <a href="#contact" class="site-nav-cta border border-green-400 text-green-400 px-3 sm:px-4 py-2 rounded-lg hover:bg-green-400 hover:text-black transition-all duration-300 text-sm font-semibold">
             Konsultasi
         </a>
+        <button type="button" class="site-nav-menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+    </div>
+    <div class="site-nav-mobile" id="mobileMenu">
+        <a href="#about">Tentang</a>
+        <a href="#stack">Keahlian</a>
+        <a href="#project">Proyek</a>
+        <a href="#services">Layanan</a>
+        <a href="#contact">Kontak</a>
     </div>
 </nav>
 
@@ -169,11 +210,9 @@ html { overflow-x: hidden; }
                         </div>
                     </div>
                     
-                    <!-- Image Content (Seperti Referensi) -->
+                    <!-- Gambar profil -->
                     <div class="relative order-1 md:order-2" data-aos="fade-left">
                         <div class="img-container bg-gray-900 aspect-[3/4] w-full max-w-md mx-auto">
-                            <!-- GANTI SRC INI DENGAN FOTO ANDA NANTI -->
-                            <!-- Contoh: src="./assets/profile.jpg" -->
                             <img src="./assets/profile.png" 
                                  alt="Ajat Sanjaya Profile" 
                                  class="w-full h-full object-cover opacity-90 hover:opacity-100 transition duration-500">
@@ -354,8 +393,6 @@ html { overflow-x: hidden; }
                     <div class="grid md:grid-cols-2">
                         <!-- Image Area -->
                         <div class="h-64 md:h-auto bg-black relative overflow-hidden">
-                            <!-- GANTI SRC INI DENGAN SCREENSHOT NATUNAPOS -->
-                            <!-- Contoh: src="./assets/natunapos.png" -->
                             <img src="./assets/ss.png" 
                                  alt="NatunaPOS Screenshot" 
                                  class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition duration-700">
@@ -492,7 +529,7 @@ html { overflow-x: hidden; }
     <!-- Footer -->
     <footer class="border-t border-gray-800 py-8 bg-black">
         <div class="max-w-6xl mx-auto px-6 text-center text-gray-600 text-sm">
-            <p>© 2026 Ajat Sanjaya. Dibangun dengan logika lapangan & AI.</p>
+            <p>© <span id="year">2026</span> Ajat Sanjaya. Dibangun dengan logika lapangan & AI.</p>
         </div>
     </footer>
 
@@ -501,6 +538,7 @@ html { overflow-x: hidden; }
     <script>
         // Init Icons
         lucide.createIcons();
+        document.getElementById('year').textContent = new Date().getFullYear();
         
         // Init Animations
         AOS.init({
@@ -509,6 +547,23 @@ html { overflow-x: hidden; }
             duration: 800,
             easing: 'ease-out-cubic',
         });
+(function () {
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+        const open = mobileMenu.classList.toggle('is-open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.innerHTML = '<i data-lucide="' + (open ? 'x' : 'menu') + '" class="w-5 h-5"></i>';
+        lucide.createIcons();
+    });
+    mobileMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+        mobileMenu.classList.remove('is-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.innerHTML = '<i data-lucide="menu" class="w-5 h-5"></i>';
+        lucide.createIcons();
+    }));
+})();
+
 (function () {
     const nav = document.querySelector('.site-nav');
     let lastY = window.scrollY;
