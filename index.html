@@ -1,581 +1,413 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ajat888 — Flutter Developer & AI Enthusiast</title>
-  <meta name="description" content="Portofolio Ajat888 — Pengembang Flutter & Enthusiast AI dengan latar belakang teknisi dan pertanian. Menggabungkan logika lapangan dengan teknologi canggih." />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajat888 | Flutter Developer & AI Enthusiast</title>
+    <meta name="description" content="Portofolio Ajat888 - Petani, Teknisi, dan Developer Flutter.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom Config for Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        bg: '#050505',
+                        card: '#111111',
+                        primary: '#4ade80',
+                    }
+                }
+            }
+        }
+    </script>
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- AOS -->
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
-
-  <!-- Tailwind -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            accent: '#4ade80',
-            electric: '#3b82f6',
-            ink: '#050505',
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['"Space Grotesk"', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="style.css" />
+    <style>
+        body { background-color: #050505; color: #e5e5e5; }
+        .text-gradient {
+            background: linear-gradient(to right, #4ade80, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
+    </style>
 </head>
+<body class="antialiased selection:bg-primary selection:text-black">
 
-<body class="bg-[#050505] text-white antialiased font-sans selection:bg-accent/25">
-
-  <!-- ================= NAV ================= -->
-  <header class="fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-[#050505]/70 border-b border-white/5">
-    <nav class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#top" class="font-display font-bold text-lg tracking-tight">
-        <span class="text-white">Ajat</span><span class="gradient-text">888</span>
-      </a>
-
-      <ul class="hidden md:flex items-center gap-8 text-sm">
-        <li><a href="#about" data-nav-link class="text-white/70 hover:text-white transition">Tentang</a></li>
-        <li><a href="#stack" data-nav-link class="text-white/70 hover:text-white transition">Keahlian</a></li>
-        <li><a href="#project" data-nav-link class="text-white/70 hover:text-white transition">Proyek</a></li>
-        <li><a href="#services" data-nav-link class="text-white/70 hover:text-white transition">Layanan</a></li>
-        <li><a href="#contact" data-nav-link class="text-white/70 hover:text-white transition">Kontak</a></li>
-      </ul>
-
-      <a href="#contact" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-black text-sm font-semibold hover:bg-white transition">
-        Konsultasi
-        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-      </a>
-
-      <button id="menuBtn" aria-label="Menu" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg border border-white/10">
-        <i data-lucide="menu" class="w-5 h-5"></i>
-      </button>
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-bg/80 backdrop-blur-md border-b border-gray-800">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold tracking-tighter hover:text-primary transition">Ajat888<span class="text-primary">.</span></a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-400">
+                <a href="#about" class="hover:text-white transition">Tentang</a>
+                <a href="#stack" class="hover:text-white transition">Keahlian</a>
+                <a href="#project" class="hover:text-white transition">Proyek</a>
+                <a href="#services" class="hover:text-white transition">Layanan</a>
+                <a href="#contact" class="hover:text-white transition">Kontak</a>
+            </div>
+            <a href="#contact" class="md:hidden text-primary border border-primary px-3 py-1 rounded text-xs">Konsultasi</a>
+        </div>
     </nav>
 
-    <div id="mobileMenu" class="md:hidden hidden border-t border-white/5 bg-[#050505]/95 backdrop-blur-xl">
-      <ul class="px-6 py-4 space-y-1 text-sm">
-        <li><a href="#about" class="block py-2 text-white/70 hover:text-white">Tentang</a></li>
-        <li><a href="#stack" class="block py-2 text-white/70 hover:text-white">Keahlian</a></li>
-        <li><a href="#project" class="block py-2 text-white/70 hover:text-white">Proyek</a></li>
-        <li><a href="#services" class="block py-2 text-white/70 hover:text-white">Layanan</a></li>
-        <li><a href="#contact" class="block py-2 text-white/70 hover:text-white">Kontak</a></li>
-        <li class="pt-2">
-          <a href="#contact" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent text-black font-semibold">
-            Konsultasi Proyek
-            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </header>
-
-  <!-- ================= HERO ================= -->
-  <section id="top" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden">
-    <div class="absolute inset-0 grid-bg"></div>
-    <div class="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-accent/10 blur-3xl"></div>
-    <div class="absolute bottom-0 right-0 w-[420px] h-[420px] rounded-full bg-electric/10 blur-3xl"></div>
-
-    <div class="relative max-w-7xl mx-auto px-6 w-full">
-      <div class="max-w-4xl">
-        <span data-aos="fade-up" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-xs text-white/70 mb-8">
-          <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
-          Tersedia untuk proyek & kolaborasi
-        </span>
-
-        <h1 data-aos="fade-up" data-aos-delay="100"
-            class="font-display font-bold tracking-tight text-4xl sm:text-6xl lg:text-7xl leading-[1.05]">
-          Membangun <span class="gradient-text">Solusi Digital</span> Efisien untuk Bisnis Nyata.
-        </h1>
-
-        <p data-aos="fade-up" data-aos-delay="200"
-           class="mt-8 text-lg text-white/60 max-w-2xl leading-relaxed">
-          Pengembang Flutter &amp; Enthusiast AI dengan latar belakang teknisi dan pertanian.
-          Menggabungkan logika lapangan dengan teknologi canggih.
-        </p>
-
-        <div data-aos="fade-up" data-aos-delay="300" class="mt-10 flex flex-wrap gap-4">
-          <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-black font-semibold hover:bg-white transition">
-            Konsultasi Proyek
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </a>
-          <a href="#project" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 text-white hover:border-accent hover:text-accent transition">
-            Lihat NatunaPOS
-            <i data-lucide="arrow-down" class="w-4 h-4"></i>
-          </a>
-        </div>
-
-        <div data-aos="fade-up" data-aos-delay="400" class="mt-16 grid grid-cols-3 gap-6 max-w-lg">
-          <div>
-            <div class="font-display font-bold text-2xl sm:text-3xl text-white">100%</div>
-            <div class="mt-1 text-xs sm:text-sm text-white/40">Otodidak</div>
-          </div>
-          <div>
-            <div class="font-display font-bold text-2xl sm:text-3xl text-white">4+</div>
-            <div class="mt-1 text-xs sm:text-sm text-white/40">Bahasa &amp; Tools</div>
-          </div>
-          <div>
-            <div class="font-display font-bold text-2xl sm:text-3xl text-white">AI-Driven</div>
-            <div class="mt-1 text-xs sm:text-sm text-white/40">Workflow</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ABOUT ================= -->
-  <section id="about" class="relative py-28 px-6 border-t border-white/5">
-    <div class="max-w-7xl mx-auto">
-      <div class="grid md:grid-cols-12 gap-12">
-        <div class="md:col-span-4" data-aos="fade-right">
-          <span class="text-xs tracking-widest text-accent uppercase">01 — Tentang</span>
-          <h2 class="mt-4 font-display font-bold text-3xl sm:text-4xl leading-tight">
-            Dari lapangan,<br />ke <span class="gradient-text">baris kode.</span>
-          </h2>
-          <div class="mt-6 flex items-center gap-3 text-sm text-white/40">
-            <i data-lucide="sprout" class="w-4 h-4 text-accent"></i>
-            Petani · Teknisi · Developer
-          </div>
-        </div>
-
-        <div class="md:col-span-8" data-aos="fade-left">
-          <div class="space-y-5 text-white/60 leading-relaxed">
-            <p>
-              Perjalanan saya dimulai bukan dari ruang kelas formal, melainkan dari
-              <span class="text-white">sawah dan bengkel</span>. Sebagai petani dan teknisi otodidak,
-              saya belajar bahwa masalah nyata jarang punya solusi instan — ia butuh
-              pengamatan, kesabaran, dan keberanian untuk mencoba.
+    <!-- Hero Section -->
+    <section id="top" class="min-h-screen flex items-center justify-center px-6 pt-20 relative overflow-hidden">
+        <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-primary/10 rounded-full blur-[100px] -z-10"></div>
+        
+        <div class="max-w-4xl text-center" data-aos="fade-up" data-aos-duration="1000">
+            <p class="text-primary font-mono mb-4 text-sm md:text-base">&lt;Hello World /&gt;</p>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+                Membangun <span class="text-gradient">Solusi Digital</span><br> dari Akar Rumput.
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+                Pengembang Flutter & Enthusiast AI dengan latar belakang teknisi dan pertanian.
+                Menggabungkan logika lapangan dengan teknologi canggih.
             </p>
-            <p>
-              Kemampuan memperbaiki alat fisik seperti CCTV dan pompa air membentuk
-              <span class="text-white">logika debugging yang kuat</span>: isolasi masalah,
-              uji hipotesis, dan verifikasi hasil. Hari ini logika yang sama saya bawa ke
-              dunia pengembangan aplikasi — Flutter, AI Agents, dan bahasa pemrograman
-              tingkat lanjut.
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#contact" class="px-8 py-3 bg-white text-black font-bold rounded hover:bg-gray-200 transition transform hover:-translate-y-1">Konsultasi Proyek</a>
+                <a href="#project" class="px-8 py-3 border border-gray-700 rounded hover:border-primary hover:text-primary transition transform hover:-translate-y-1">Lihat NatunaPOS</a>
+            </div>
+            
+            <!-- Stats -->
+            <div class="mt-16 grid grid-cols-3 gap-4 max-w-lg mx-auto">
+                <div class="text-center">
+                    <p class="text-2xl font-bold text-white">100%</p>
+                    <p class="text-xs text-gray-500">Otodidak</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-2xl font-bold text-white">4+</p>
+                    <p class="text-xs text-gray-500">Bahasa & Tools</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-2xl font-bold text-white">AI</p>
+                    <p class="text-xs text-gray-500">Driven Workflow</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6 bg-card/50">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8 flex items-center" data-aos="fade-right">
+                <span class="text-primary mr-2 font-mono">01.</span> Tentang
+            </h2>
+            <div class="mb-8" data-aos="fade-up">
+                <h3 class="text-2xl font-bold text-white mb-4">Dari lapangan, ke baris kode.</h3>
+                <p class="text-lg text-gray-400 mb-2">Petani · Teknisi · Developer</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-10 items-start">
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <p class="text-gray-400 mb-4 leading-relaxed">
+                        Perjalanan saya dimulai bukan dari ruang kelas formal, melainkan dari sawah dan bengkel. Sebagai petani dan teknisi otodidak, saya belajar bahwa masalah nyata jarang punya solusi instan — ia butuh pengamatan, kesabaran, dan keberanian untuk mencoba.
+                    </p>
+                    <p class="text-gray-400 mb-4 leading-relaxed">
+                        Kemampuan memperbaiki alat fisik seperti CCTV dan pompa air membentuk logika debugging yang kuat: isolasi masalah, uji hipotesis, dan verifikasi hasil. Hari ini logika yang sama saya bawa ke dunia pengembangan aplikasi — Flutter, AI Agents, dan bahasa pemrograman tingkat lanjut.
+                    </p>
+                    <p class="text-primary font-mono text-sm mt-4">
+                        "Bagi saya, teknologi bukan sekadar pameran kemampuan. Ia harus dipakai, menyelesaikan masalah, dan memberi dampak."
+                    </p>
+                </div>
+                
+                <div class="space-y-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-bg p-5 rounded-lg border border-gray-800">
+                        <h4 class="font-bold text-white mb-2 flex items-center">
+                            <span class="text-primary mr-2">▹</span> Filosofi
+                        </h4>
+                        <p class="text-gray-400 text-sm">Teknologi harus melayani manusia — bukan sebaliknya.</p>
+                    </div>
+                    <div class="bg-bg p-5 rounded-lg border border-gray-800">
+                        <h4 class="font-bold text-white mb-2 flex items-center">
+                            <span class="text-primary mr-2">▹</span> Keunikan
+                        </h4>
+                        <p class="text-gray-400 text-sm">Logika debugging dari perbaikan alat fisik.</p>
+                    </div>
+                    <div class="bg-bg p-5 rounded-lg border border-gray-800">
+                        <h4 class="font-bold text-white mb-2 flex items-center">
+                            <span class="text-primary mr-2">▹</span> Pendidikan
+                        </h4>
+                        <p class="text-gray-400 text-sm">Otodidak — kompetensi dibuktikan lewat hasil karya.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="stack" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-4" data-aos="fade-right">
+                <span class="text-primary mr-2 font-mono">02.</span> Keahlian
+            </h2>
+            <p class="text-gray-400 mb-12 max-w-2xl" data-aos="fade-up">
+                Tech Stack & Kapabilitas — Kombinasi alat yang terus berkembang, dipilih berdasarkan kebutuhan nyata di lapangan.
             </p>
-            <p>
-              Bagi saya, teknologi bukan sekadar pameran kemampuan. Ia harus
-              <span class="text-white">dipakai, menyelesaikan masalah, dan memberi dampak</span>.
-            </p>
-          </div>
-
-          <div class="mt-10 grid sm:grid-cols-3 gap-4">
-            <div class="p-5 rounded-2xl border border-white/10 bg-white/[0.02]">
-              <i data-lucide="heart" class="w-5 h-5 text-accent"></i>
-              <h3 class="mt-3 font-display font-semibold text-sm">Filosofi</h3>
-              <p class="mt-2 text-xs text-white/50 leading-relaxed">
-                Teknologi harus melayani manusia — bukan sebaliknya.
-              </p>
-            </div>
-            <div class="p-5 rounded-2xl border border-white/10 bg-white/[0.02]">
-              <i data-lucide="wrench" class="w-5 h-5 text-accent"></i>
-              <h3 class="mt-3 font-display font-semibold text-sm">Keunikan</h3>
-              <p class="mt-2 text-xs text-white/50 leading-relaxed">
-                Logika debugging dari perbaikan alat fisik.
-              </p>
-            </div>
-            <div class="p-5 rounded-2xl border border-white/10 bg-white/[0.02]">
-              <i data-lucide="graduation-cap" class="w-5 h-5 text-accent"></i>
-              <h3 class="mt-3 font-display font-semibold text-sm">Pendidikan</h3>
-              <p class="mt-2 text-xs text-white/50 leading-relaxed">
-                Otodidak — kompetensi dibuktikan lewat hasil karya.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= TECH STACK ================= -->
-  <section id="stack" class="relative py-28 px-6 bg-white/[0.02] border-y border-white/5">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto" data-aos="fade-up">
-        <span class="text-xs tracking-widest text-accent uppercase">02 — Keahlian</span>
-        <h2 class="mt-4 font-display font-bold text-3xl sm:text-4xl">
-          Tech Stack &amp; <span class="gradient-text">Kapabilitas</span>
-        </h2>
-        <p class="mt-4 text-white/50">
-          Kombinasi alat yang terus berkembang, dipilih berdasarkan kebutuhan nyata di lapangan.
-        </p>
-      </div>
-
-      <div class="mt-16 grid lg:grid-cols-3 gap-6">
-        <!-- Primary -->
-        <div data-aos="fade-up" class="rounded-2xl border border-white/10 bg-white/[0.02] p-8 hover:border-accent/30 transition-colors">
-          <div class="flex items-center gap-2 text-accent">
-            <i data-lucide="zap" class="w-4 h-4"></i>
-            <span class="text-xs uppercase tracking-widest">Primary · Expert</span>
-          </div>
-          <h3 class="mt-4 font-display font-bold text-xl">Produksi Harian</h3>
-          <p class="mt-2 text-sm text-white/40">Stack utama untuk pengiriman produk.</p>
-
-          <div class="mt-6 space-y-3">
-            <div class="flex items-center gap-3 p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:border-accent/30 transition">
-              <span class="w-9 h-9 rounded-md bg-accent/10 text-accent flex items-center justify-center text-xs font-bold">F</span>
-              <div>
-                <p class="text-sm font-medium">Flutter</p>
-                <p class="text-xs text-white/40">Cross-platform UI</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-3 p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:border-accent/30 transition">
-              <span class="w-9 h-9 rounded-md bg-accent/10 text-accent flex items-center justify-center text-xs font-bold">D</span>
-              <div>
-                <p class="text-sm font-medium">Dart</p>
-                <p class="text-xs text-white/40">Language · NatunaPOS</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Growing -->
-        <div data-aos="fade-up" data-aos-delay="100" class="rounded-2xl border border-white/10 bg-white/[0.02] p-8 hover:border-electric/30 transition-colors">
-          <div class="flex items-center gap-2 text-electric">
-            <i data-lucide="trending-up" class="w-4 h-4"></i>
-            <span class="text-xs uppercase tracking-widest">Growing · Vision</span>
-          </div>
-          <h3 class="mt-4 font-display font-bold text-xl">Arah Masa Depan</h3>
-          <p class="mt-2 text-sm text-white/40">Sedang didalami untuk kapabilitas baru.</p>
-
-          <div class="mt-6 space-y-3">
-            <div class="flex items-center gap-3 p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:border-electric/30 transition">
-              <span class="w-9 h-9 rounded-md bg-electric/10 text-electric flex items-center justify-center text-xs font-bold">Py</span>
-              <div>
-                <p class="text-sm font-medium">Python</p>
-                <p class="text-xs text-white/40">AI · Data · Automation</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-3 p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:border-electric/30 transition">
-              <span class="w-9 h-9 rounded-md bg-electric/10 text-electric flex items-center justify-center text-xs font-bold">Rs</span>
-              <div>
-                <p class="text-sm font-medium">Rust</p>
-                <p class="text-xs text-white/40">System Performance</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tools -->
-        <div data-aos="fade-up" data-aos-delay="200" class="rounded-2xl border border-white/10 bg-white/[0.02] p-8 hover:border-white/30 transition-colors">
-          <div class="flex items-center gap-2 text-white/70">
-            <i data-lucide="terminal" class="w-4 h-4"></i>
-            <span class="text-xs uppercase tracking-widest">Tools · Workflow</span>
-          </div>
-          <h3 class="mt-4 font-display font-bold text-xl">Alat Sehari-hari</h3>
-          <p class="mt-2 text-sm text-white/40">Efisiensi lewat otomatisasi &amp; AI.</p>
-
-          <div class="mt-6 space-y-3">
-            <div class="flex items-center gap-3 p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:border-white/30 transition">
-              <span class="w-9 h-9 rounded-md bg-white/5 text-white flex items-center justify-center">
-                <i data-lucide="sparkles" class="w-4 h-4"></i>
-              </span>
-              <div>
-                <p class="text-sm font-medium">AI Agents (DSH Go)</p>
-                <p class="text-xs text-white/40">Pair-programming &amp; otomatisasi</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-3 p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:border-white/30 transition">
-              <span class="w-9 h-9 rounded-md bg-white/5 text-white flex items-center justify-center">
-                <i data-lucide="smartphone" class="w-4 h-4"></i>
-              </span>
-              <div>
-                <p class="text-sm font-medium">Acode</p>
-                <p class="text-xs text-white/40">Mobile IDE (Android)</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-3 p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:border-white/30 transition">
-              <span class="w-9 h-9 rounded-md bg-white/5 text-white flex items-center justify-center">
-                <i data-lucide="git-branch" class="w-4 h-4"></i>
-              </span>
-              <div>
-                <p class="text-sm font-medium">Git &amp; GitHub</p>
-                <p class="text-xs text-white/40">Version control &amp; CI/CD</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= FEATURED PROJECT ================= -->
-  <section id="project" class="relative py-28 px-6">
-    <div class="max-w-7xl mx-auto">
-      <div class="grid lg:grid-cols-2 gap-16 items-center">
-
-        <!-- Copy -->
-        <div data-aos="fade-right">
-          <span class="text-xs tracking-widest text-accent uppercase">03 — Studi Kasus</span>
-          <h2 class="mt-4 font-display font-bold text-3xl sm:text-4xl leading-tight">
-            NatunaPOS —<br /><span class="gradient-text">Sistem Kasir Offline-First.</span>
-          </h2>
-          <p class="mt-5 text-white/60 leading-relaxed">
-            Aplikasi kasir ringan yang dirancang untuk UMKM dengan koneksi internet
-            tidak stabil. Dibangun dengan arsitektur Flutter + SQLite lokal.
-          </p>
-
-          <div class="mt-8 space-y-5">
-            <div class="flex gap-4">
-              <div class="w-8 h-8 shrink-0 rounded-lg bg-accent/10 text-accent flex items-center justify-center">
-                <i data-lucide="target" class="w-4 h-4"></i>
-              </div>
-              <div>
-                <h3 class="font-display font-semibold text-sm">Masalah</h3>
-                <p class="mt-1 text-sm text-white/50 leading-relaxed">
-                  UMKM butuh kasir ringan, bisa berjalan offline, dan mudah dipakai
-                  oleh staf non-teknis.
-                </p>
-              </div>
-            </div>
-
-            <div class="flex gap-4">
-              <div class="w-8 h-8 shrink-0 rounded-lg bg-accent/10 text-accent flex items-center justify-center">
-                <i data-lucide="lightbulb" class="w-4 h-4"></i>
-              </div>
-              <div>
-                <h3 class="font-display font-semibold text-sm">Solusi</h3>
-                <p class="mt-1 text-sm text-white/50 leading-relaxed">
-                  Arsitektur Flutter + SQLite lokal dengan sinkronisasi opsional —
-                  data tetap aman saat internet mati.
-                </p>
-              </div>
-            </div>
-
-            <div class="flex gap-4">
-              <div class="w-8 h-8 shrink-0 rounded-lg bg-accent/10 text-accent flex items-center justify-center">
-                <i data-lucide="message-circle" class="w-4 h-4"></i>
-              </div>
-              <div>
-                <h3 class="font-display font-semibold text-sm">Pendekatan</h3>
-                <p class="mt-1 text-sm text-white/50 leading-relaxed">
-                  Dikembangkan melalui konsultasi intensif dengan pengguna akhir
-                  untuk memastikan alur kerja sesuai kebiasaan toko.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-10 flex flex-wrap gap-3">
-            <a href="https://github.com/ajat888/natunapos" target="_blank" rel="noopener"
-               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent text-black text-sm font-semibold hover:bg-white transition">
-              <i data-lucide="github" class="w-4 h-4"></i>
-              View Source Code
-            </a>
-            <a href="#contact"
-               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/15 text-sm hover:border-accent hover:text-accent transition">
-              <i data-lucide="external-link" class="w-4 h-4"></i>
-              Minta Demo
-            </a>
-          </div>
-        </div>
-
-        <!-- Phone mockup -->
-        <div class="relative" data-aos="fade-left">
-          <div class="absolute -inset-6 bg-gradient-to-tr from-accent/20 to-electric/20 blur-3xl rounded-full"></div>
-
-          <div class="relative mx-auto w-full max-w-sm">
-            <div class="rounded-[2.2rem] border border-white/10 bg-[#0a0a0a] p-3 shadow-2xl">
-              <div class="rounded-[1.8rem] overflow-hidden bg-[#070707] border border-white/5">
-                <!-- status bar -->
-                <div class="px-4 py-3 flex items-center justify-between text-[10px] text-white/40 border-b border-white/5">
-                  <span>9:41</span>
-                  <span class="font-display text-white/60">NatunaPOS</span>
-                  <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Offline</span>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Primary Stack -->
+                <div data-aos="fade-up" data-aos-delay="0">
+                    <div class="flex items-center mb-4">
+                        <span class="text-primary font-mono text-sm mr-2">01.</span>
+                        <h3 class="text-xl font-bold text-white">Primary · Expert</h3>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-4">Produksi Harian — Stack utama untuk pengiriman produk.</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 p-3 bg-card rounded border border-gray-800">
+                            <span class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center text-white font-bold text-xs">F</span>
+                            <div>
+                                <p class="font-bold text-white text-sm">Flutter</p>
+                                <p class="text-xs text-gray-500">Cross-platform UI</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-card rounded border border-gray-800">
+                            <span class="w-8 h-8 bg-blue-400 rounded flex items-center justify-center text-white font-bold text-xs">D</span>
+                            <div>
+                                <p class="font-bold text-white text-sm">Dart</p>
+                                <p class="text-xs text-gray-500">Language · NatunaPOS</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- content -->
-                <div class="p-4 space-y-3">
-                  <div class="flex items-center justify-between">
-                    <span class="text-white font-display font-semibold text-sm">Kasir</span>
-                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-accent/10 text-accent">Sinkron Lokal</span>
-                  </div>
-
-                  <div class="space-y-2">
-                    <div class="flex justify-between items-center p-3 rounded-lg bg-white/[0.03] border border-white/5">
-                      <div>
-                        <p class="text-xs text-white">Kopi Susu</p>
-                        <p class="text-[10px] text-white/40">2× · Rp 15.000</p>
-                      </div>
-                      <p class="text-xs text-accent font-medium">Rp 30.000</p>
+                <!-- Growing Stack -->
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-4">
+                        <span class="text-primary font-mono text-sm mr-2">02.</span>
+                        <h3 class="text-xl font-bold text-white">Growing · Vision</h3>
                     </div>
-                    <div class="flex justify-between items-center p-3 rounded-lg bg-white/[0.03] border border-white/5">
-                      <div>
-                        <p class="text-xs text-white">Roti Bakar</p>
-                        <p class="text-[10px] text-white/40">3× · Rp 12.000</p>
-                      </div>
-                      <p class="text-xs text-accent font-medium">Rp 36.000</p>
+                    <p class="text-gray-500 text-sm mb-4">Arah Masa Depan — Sedang didalami untuk kapabilitas baru.</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 p-3 bg-card rounded border border-gray-800">
+                            <span class="w-8 h-8 bg-yellow-500 rounded flex items-center justify-center text-white font-bold text-xs">Py</span>
+                            <div>
+                                <p class="font-bold text-white text-sm">Python</p>
+                                <p class="text-xs text-gray-500">AI · Data · Automation</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-card rounded border border-gray-800">
+                            <span class="w-8 h-8 bg-orange-600 rounded flex items-center justify-center text-white font-bold text-xs">Rs</span>
+                            <div>
+                                <p class="font-bold text-white text-sm">Rust</p>
+                                <p class="text-xs text-gray-500">System Performance</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="flex justify-between items-center p-3 rounded-lg bg-white/[0.03] border border-white/5">
-                      <div>
-                        <p class="text-xs text-white">Es Teh Manis</p>
-                        <p class="text-[10px] text-white/40">2× · Rp 6.000</p>
-                      </div>
-                      <p class="text-xs text-accent font-medium">Rp 12.000</p>
-                    </div>
-                  </div>
-
-                  <div class="pt-3 border-t border-white/5 flex justify-between items-center">
-                    <span class="text-[11px] text-white/50">Total</span>
-                    <span class="text-lg font-display font-bold text-white">Rp 78.000</span>
-                  </div>
-
-                  <button class="w-full py-2.5 rounded-lg bg-accent text-black text-xs font-semibold">
-                    Bayar Sekarang
-                  </button>
                 </div>
-              </div>
+
+                <!-- Tools -->
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-4">
+                        <span class="text-primary font-mono text-sm mr-2">03.</span>
+                        <h3 class="text-xl font-bold text-white">Tools · Workflow</h3>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-4">Alat Sehari-hari — Efisiensi lewat otomatisasi & AI.</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 p-3 bg-card rounded border border-gray-800">
+                            <span class="w-8 h-8 bg-purple-600 rounded flex items-center justify-center text-white text-xs">🤖</span>
+                            <div>
+                                <p class="font-bold text-white text-sm">AI Agents (DSH Go)</p>
+                                <p class="text-xs text-gray-500">Pair-programming & otomatisasi</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-card rounded border border-gray-800">
+                            <span class="w-8 h-8 bg-green-600 rounded flex items-center justify-center text-white text-xs">📱</span>
+                            <div>
+                                <p class="font-bold text-white text-sm">Acode</p>
+                                <p class="text-xs text-gray-500">Mobile IDE (Android)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-card rounded border border-gray-800">
+                            <span class="w-8 h-8 bg-gray-600 rounded flex items-center justify-center text-white text-xs">Git</span>
+                            <div>
+                                <p class="font-bold text-white text-sm">Git & GitHub</p>
+                                <p class="text-xs text-gray-500">Version control & CI/CD</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
         </div>
+    </section>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= SERVICES & WORKFLOW ================= -->
-  <section id="services" class="relative py-28 px-6 bg-white/[0.02] border-y border-white/5">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto" data-aos="fade-up">
-        <span class="text-xs tracking-widest text-accent uppercase">04 — Layanan</span>
-        <h2 class="mt-4 font-display font-bold text-3xl sm:text-4xl">
-          Cara Saya <span class="gradient-text">Membantu Bisnis</span>
-        </h2>
-        <p class="mt-4 text-white/50">
-          Dari pengembangan aplikasi hingga konsultasi transformasi digital.
-        </p>
-      </div>
-
-      <!-- Services -->
-      <div class="mt-16 grid md:grid-cols-3 gap-6">
-        <div data-aos="fade-up" class="group p-8 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-accent/40 hover:bg-white/[0.04] transition-all duration-300">
-          <div class="w-12 h-12 rounded-xl bg-accent/10 text-accent flex items-center justify-center group-hover:scale-110 transition-transform">
-            <i data-lucide="smartphone" class="w-5 h-5"></i>
-          </div>
-          <h3 class="mt-5 font-display font-bold text-lg">Pengembangan Aplikasi Mobile</h3>
-          <p class="mt-2 text-sm text-white/50 leading-relaxed">
-            Aplikasi Flutter cross-platform yang cepat, ringan, dan siap produksi —
-            dari konsep hingga rilis.
-          </p>
+    <!-- Project Section -->
+    <section id="project" class="py-20 px-6 bg-card/30">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-4" data-aos="fade-right">
+                <span class="text-primary mr-2 font-mono">03.</span> Studi Kasus
+            </h2>
+            
+            <!-- Project Card: NatunaPOS -->
+            <div class="bg-bg border border-gray-800 rounded-xl overflow-hidden hover:border-primary/50 transition duration-500 group" data-aos="fade-up">
+                <div class="grid md:grid-cols-2">
+                    <!-- Image Area - PLACEHOLDER UNTUK FOTO ANDA -->
+                    <div class="h-64 md:h-auto bg-gray-900 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-bg to-transparent z-10"></div>
+                        
+                        <!-- GANTI SRC DI BAWAH INI DENGAN FILE FOTO ANDA -->
+                        <!-- Contoh: src="./assets/natunapos.png" -->
+                        <img src="./assets/profile.png"
+                          alt="Screenshot NatunaPOS" 
+                             class="object-cover w-full h-full opacity-80 group-hover:opacity-100 group-hover:scale-105 transition duration-700">
+                             
+                        <!-- Jika belum ada foto, tampilkan placeholder ini -->
+                        <div class="absolute inset-0 flex items-center justify-center z-0">
+                            <p class="text-gray-600 text-sm font-mono">[Tambahkan Screenshot NatunaPOS]</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col justify-center">
+                        <p class="text-primary font-mono text-sm mb-2">Case Study</p>
+                        <h3 class="text-2xl font-bold text-white mb-2">NatunaPOS</h3>
+                        <p class="text-gray-400 text-sm mb-4">Sistem Kasir Offline-First</p>
+                        <p class="text-gray-400 mb-6 text-sm leading-relaxed">
+                            Aplikasi kasir ringan yang dirancang untuk UMKM dengan koneksi internet tidak stabil. 
+                            Dibangun dengan arsitektur Flutter + SQLite lokal.
+                        </p>
+                        
+                        <div class="mb-6 space-y-3">
+                            <div>
+                                <p class="text-white font-bold text-sm mb-1">Masalah</p>
+                                <p class="text-gray-500 text-xs">UMKM butuh kasir ringan, bisa berjalan offline, dan mudah dipakai oleh staf non-teknis.</p>
+                            </div>
+                            <div>
+                                <p class="text-white font-bold text-sm mb-1">Solusi</p>
+                                <p class="text-gray-500 text-xs">Arsitektur Flutter + SQLite lokal dengan sinkronisasi opsional — data tetap aman saat internet mati.</p>
+                            </div>
+                            <div>
+                                <p class="text-white font-bold text-sm mb-1">Pendekatan</p>
+                                <p class="text-gray-500 text-xs">Dikembangkan melalui konsultasi intensif dengan pengguna akhir untuk memastikan alur kerja sesuai kebiasaan toko.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-gray-800 text-gray-300 text-xs rounded-full">Flutter</span>
+                            <span class="px-3 py-1 bg-gray-800 text-gray-300 text-xs rounded-full">Dart</span>
+                            <span class="px-3 py-1 bg-gray-800 text-gray-300 text-xs rounded-full">SQLite</span>
+                            <span class="px-3 py-1 bg-gray-800 text-gray-300 text-xs rounded-full">Offline-First</span>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <a href="https://github.com/ajat888/NatunaPOS" target="_blank" class="text-white border-b border-primary pb-1 hover:text-primary transition text-sm">View Source Code →</a>
+                            <a href="#contact" class="text-gray-400 border-b border-gray-600 pb-1 hover:text-white transition text-sm">Minta Demo →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div data-aos="fade-up" data-aos-delay="100" class="group p-8 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-accent/40 hover:bg-white/[0.04] transition-all duration-300">
-          <div class="w-12 h-12 rounded-xl bg-accent/10 text-accent flex items-center justify-center group-hover:scale-110 transition-transform">
-            <i data-lucide="brain" class="w-5 h-5"></i>
-          </div>
-          <h3 class="mt-5 font-display font-bold text-lg">Integrasi AI &amp; Otomatisasi Bisnis</h3>
-          <p class="mt-2 text-sm text-white/50 leading-relaxed">
-            Memanfaatkan AI Agents untuk mempercepat proses kerja dan
-            mengurangi pekerjaan repetitif.
-          </p>
+    <!-- Services Section -->
+    <section id="services" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-4" data-aos="fade-right">
+                <span class="text-primary mr-2 font-mono">04.</span> Layanan
+            </h2>
+            <p class="text-gray-400 mb-12 max-w-2xl" data-aos="fade-up">
+                Cara Saya Membantu Bisnis — Dari pengembangan aplikasi hingga konsultasi transformasi digital.
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-6 mb-16">
+                <div class="bg-card p-6 rounded-lg border border-gray-800 hover:border-primary transition duration-300" data-aos="fade-up" data-aos-delay="0">
+                    <div class="text-primary text-3xl mb-4">📱</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Pengembangan Aplikasi Mobile</h3>
+                    <p class="text-gray-400 text-sm">
+                        Aplikasi Flutter cross-platform yang cepat, ringan, dan siap produksi — dari konsep hingga rilis.
+                    </p>
+                </div>
+                
+                <div class="bg-card p-6 rounded-lg border border-gray-800 hover:border-primary transition duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-primary text-3xl mb-4">🤖</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Integrasi AI & Otomatisasi</h3>
+                    <p class="text-gray-400 text-sm">
+                        Memanfaatkan AI Agents untuk mempercepat proses kerja dan mengurangi pekerjaan repetitif.
+                    </p>
+                </div>
+                
+                <div class="bg-card p-6 rounded-lg border border-gray-800 hover:border-primary transition duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-primary text-3xl mb-4">💼</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Konsultasi Digital UMKM</h3>
+                    <p class="text-gray-400 text-sm">
+                        Pendampingan pragmatis untuk UMKM yang ingin mulai digital — tanpa jargon dan biaya berlebih.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Workflow -->
+            <div class="bg-card p-8 rounded-lg border border-gray-800" data-aos="fade-up">
+                <h3 class="text-2xl font-bold text-white mb-6">Metode Kerja</h3>
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-primary text-black font-bold rounded-full flex items-center justify-center mx-auto mb-3">1</div>
+                        <h4 class="font-bold text-white mb-2">Konsultasi Mendalam</h4>
+                        <p class="text-gray-500 text-xs">Memahami masalah bisnis Anda sebelum menyentuh kode.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-primary text-black font-bold rounded-full flex items-center justify-center mx-auto mb-3">2</div>
+                        <h4 class="font-bold text-white mb-2">Perancangan Solusi</h4>
+                        <p class="text-gray-500 text-xs">Memilih tech stack dan arsitektur yang paling tepat.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-primary text-black font-bold rounded-full flex items-center justify-center mx-auto mb-3">3</div>
+                        <h4 class="font-bold text-white mb-2">Eksekusi Efisien</h4>
+                        <p class="text-gray-500 text-xs">Pengembangan dipercepat dengan bantuan AI Agent.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-primary text-black font-bold rounded-full flex items-center justify-center mx-auto mb-3">4</div>
+                        <h4 class="font-bold text-white mb-2">Delivery & Dukungan</h4>
+                        <p class="text-gray-500 text-xs">Serah terima bersih plus dukungan pasca-rilis.</p>
+                    </div>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div data-aos="fade-up" data-aos-delay="200" class="group p-8 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-accent/40 hover:bg-white/[0.04] transition-all duration-300">
-          <div class="w-12 h-12 rounded-xl bg-accent/10 text-accent flex items-center justify-center group-hover:scale-110 transition-transform">
-            <i data-lucide="lightbulb" class="w-5 h-5"></i>
-          </div>
-          <h3 class="mt-5 font-display font-bold text-lg">Konsultasi Transformasi Digital UMKM</h3>
-          <p class="mt-2 text-sm text-white/50 leading-relaxed">
-            Pendampingan pragmatis untuk UMKM yang ingin mulai digital —
-            tanpa jargon dan biaya berlebih.
-          </p>
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 text-center">
+        <div class="max-w-2xl mx-auto" data-aos="zoom-in">
+            <p class="text-primary font-mono mb-4">05. Kontak</p>
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">Siap mewujudkan ide digital Anda?</h2>
+            <p class="text-gray-400 mb-10 text-lg">
+                Ceritakan masalah bisnis Anda. Saya akan bantu petakan solusi yang paling pragmatis — tanpa biaya konsultasi awal.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-4 mb-12">
+                <a href="https://wa.me/62XXXXXXXXXX" target="_blank" class="px-8 py-4 bg-primary text-black font-bold rounded hover:bg-green-400 transition transform hover:-translate-y-1 shadow-[0_0_20px_rgba(74,222,128,0.3)]">
+                    WhatsApp Business
+                </a>
+                <a href="mailto:ajat888@example.com" class="px-8 py-4 border border-gray-700 rounded hover:border-primary hover:text-primary transition transform hover:-translate-y-1">
+                    Email
+                </a>
+                <a href="https://github.com/ajat888" target="_blank" class="px-8 py-4 border border-gray-700 rounded hover:border-white hover:text-white transition transform hover:-translate-y-1">
+                    GitHub
+                </a>
+            </div>
         </div>
-      </div>
+    </section>
 
-      <!-- Workflow -->
-      <div class="mt-24">
-        <h3 class="text-center font-display font-bold text-2xl" data-aos="fade-up">Metode Kerja</h3>
+    <!-- Footer -->
+    <footer class="py-8 text-center text-gray-600 text-sm border-t border-gray-900">
+        <p>© 2026 Ajat888. Dibangun dengan logika lapangan & AI.</p>
+        <p class="mt-2 text-xs">Live di Vercel · Edit di Acode</p>
+    </footer>
 
-        <div class="relative grid md:grid-cols-4 gap-8 mt-14">
-          <div class="hidden md:block absolute top-6 left-[12%] right-[12%] h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
-
-          <div class="relative text-center" data-aos="fade-up">
-            <div class="mx-auto w-12 h-12 rounded-full border border-white/10 bg-[#0a0a0a] flex items-center justify-center font-display font-bold text-accent">1</div>
-            <h4 class="mt-5 font-display font-semibold">Konsultasi Mendalam</h4>
-            <p class="mt-2 text-sm text-white/50">Memahami masalah bisnis Anda sebelum menyentuh kode.</p>
-          </div>
-
-          <div class="relative text-center" data-aos="fade-up" data-aos-delay="100">
-            <div class="mx-auto w-12 h-12 rounded-full border border-white/10 bg-[#0a0a0a] flex items-center justify-center font-display font-bold text-accent">2</div>
-            <h4 class="mt-5 font-display font-semibold">Perancangan Solusi</h4>
-            <p class="mt-2 text-sm text-white/50">Memilih tech stack dan arsitektur yang paling tepat.</p>
-          </div>
-
-          <div class="relative text-center" data-aos="fade-up" data-aos-delay="200">
-            <div class="mx-auto w-12 h-12 rounded-full border border-white/10 bg-[#0a0a0a] flex items-center justify-center font-display font-bold text-accent">3</div>
-            <h4 class="mt-5 font-display font-semibold">Eksekusi Efisien</h4>
-            <p class="mt-2 text-sm text-white/50">Pengembangan dipercepat dengan bantuan AI Agent.</p>
-          </div>
-
-          <div class="relative text-center" data-aos="fade-up" data-aos-delay="300">
-            <div class="mx-auto w-12 h-12 rounded-full border border-white/10 bg-[#0a0a0a] flex items-center justify-center font-display font-bold text-accent">4</div>
-            <h4 class="mt-5 font-display font-semibold">Delivery &amp; Dukungan</h4>
-            <p class="mt-2 text-sm text-white/50">Serah terima bersih plus dukungan pasca-rilis.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= CONTACT ================= -->
-  <section id="contact" class="relative py-28 px-6 overflow-hidden">
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-accent/5 blur-3xl"></div>
-
-    <div class="relative max-w-4xl mx-auto text-center">
-      <span class="text-xs tracking-widest text-accent uppercase">05 — Kontak</span>
-      <h2 class="mt-4 font-display font-bold text-3xl sm:text-5xl leading-tight" data-aos="fade-up">
-        Siap mewujudkan <span class="gradient-text">ide digital</span> Anda?
-      </h2>
-      <p class="mt-6 text-white/60 max-w-xl mx-auto" data-aos="fade-up" data-aos-delay="100">
-        Ceritakan masalah bisnis Anda. Saya akan bantu petakan solusi yang paling
-        pragmatis — tanpa biaya konsultasi awal.
-      </p>
-
-      <div class="mt-10 flex flex-wrap justify-center gap-4" data-aos="fade-up" data-aos-delay="200">
-        <a href="https://wa.me/62XXXXXXXXXX" target="_blank" rel="noopener"
-           class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-black font-semibold hover:bg-white transition">
-          <i data-lucide="message-circle" class="w-4 h-4"></i>
-          WhatsApp Business
-        </a>
-        <a href="mailto:ajat888@example.com"
-           class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 hover:border-accent hover:text-accent transition">
-          <i data-lucide="mail" class="w-4 h-4"></i>
-          Email
-        </a>
-        <a href="https://github.com/ajat888" target="_blank" rel="noopener"
-           class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 hover:border-accent hover:text-accent transition">
-          <i data-lucide="github" class="w-4 h-4"></i>
-          GitHub
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= FOOTER ================= -->
-  <footer class="border-t border-white/5 py-8 px-6">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/40">
-      <p>© <span id="year"></span> Ajat888. Dibangun dengan logika lapangan &amp; AI.</p>
-      <p class="flex items-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
-        Live di Vercel · Edit di Acode
-      </p>
-    </div>
-  </footer>
-
-  <!-- Scripts -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script src="script.js"></script>
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            offset: 100,
+            duration: 800,
+            easing: 'ease-out-cubic',
+        });
+    </script>
 </body>
 </html>
