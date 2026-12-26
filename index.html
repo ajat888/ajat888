@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" class="scroll-smooth" style="color-scheme:dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
     <title>Ajat Sanjaya | Flutter Developer & AI Enthusiast</title>
     <meta name="description" content="Portofolio Ajat Sanjaya - Petani, Teknisi, dan Developer Flutter.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://ajat888.vercel.app/">
-    <link rel="icon" href="./assets/profile.png">
+    <link rel="icon" href="./assets/profile.webp" type="image/webp">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Ajat Sanjaya | Flutter Developer & AI Enthusiast">
     <meta property="og:description" content="Portofolio Ajat Sanjaya - Petani, Teknisi, dan Developer Flutter.">
@@ -22,13 +23,13 @@
     <link rel="stylesheet" href="./tailwind.css">
     
     <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.min.js"></script>
     
-    <!-- AOS Animation -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
     <style>
         body {
@@ -37,17 +38,6 @@
             color: #fff;
             overflow-x: hidden;
         }
-        /* Pola titik latar belakang */
-        .bg-dots {
-            background-image: radial-gradient(#333 1px, transparent 1px);
-            background-size: 30px 30px;
-        }
-        .text-gradient {
-    background: linear-gradient(to right, #4ade80, #3b82f6);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #000; }
         ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
@@ -58,12 +48,6 @@
             overflow: hidden;
             border-radius: 1rem;
             border: 1px solid #333;
-        }
-        .img-container img {
-            transition: transform 0.5s ease;
-        }
-        .img-container:hover img {
-            transform: scale(1.05);
         }
       /* Navbar: layout ditulis di CSS agar tidak bergantung pada Tailwind CDN */
 html { overflow-x: hidden; }
@@ -113,8 +97,8 @@ html { overflow-x: hidden; }
     align-items: center;
     justify-content: center;
     flex: 0 0 auto;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     margin-left: 8px;
     border: 1px solid #374151;
     border-radius: 8px;
@@ -148,10 +132,19 @@ html { overflow-x: hidden; }
           .skip-link{position:absolute;left:-9999px;top:8px;background:#4ade80;color:#000;padding:8px 12px;border-radius:6px;z-index:100;font-weight:600}
 .skip-link:focus{left:8px}
 a:focus-visible,button:focus-visible{outline:2px solid #4ade80;outline-offset:3px}
-.status-badge{display:inline-block;margin-left:6px;padding:2px 8px;border:1px solid #4ade80;border-radius:999px;color:#4ade80;font-size:11px}
+.status-badge{display:inline-block;padding:2px 8px;border:1px solid #4b5563;border-radius:999px;color:#d1d5db;font-size:11px}
+.site-nav a[aria-current="true"]{color:#fff}
+section[id]{scroll-margin-top:5rem}
+h1,h2,h3{text-wrap:balance}
+.tabular{font-variant-numeric:tabular-nums}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
-<body class="bg-dots antialiased selection:bg-green-500 selection:text-black">
+<body class="antialiased selection:bg-green-500 selection:text-black">
     <a href="#konten" class="skip-link">Lewati ke konten</a>
 
     <!-- Navbar -->
@@ -165,11 +158,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #4ade80;outline-offset:3p
             <a href="#services" class="hover:text-white transition">Layanan</a>
             <a href="#contact" class="hover:text-white transition">Kontak</a>
         </div>
-        <a href="#contact" class="site-nav-cta border border-green-400 text-green-400 px-3 sm:px-4 py-2 rounded-lg hover:bg-green-400 hover:text-black transition-all duration-300 text-sm font-semibold">
+        <a href="#contact" class="site-nav-cta border border-green-400 text-green-400 px-3 sm:px-4 py-2 rounded-lg hover:bg-green-400 hover:text-black transition-colors text-sm font-semibold">
             Konsultasi
         </a>
         <button type="button" class="site-nav-menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu">
-            <i data-lucide="menu" class="w-5 h-5"></i>
+            <i aria-hidden="true" data-lucide="menu" class="w-5 h-5"></i>
         </button>
     </div>
     <div class="site-nav-mobile" id="mobileMenu">
@@ -189,11 +182,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #4ade80;outline-offset:3p
             <section class="flex items-center mb-8 pt-2" id="top">
                 <div class="grid md:grid-cols-2 gap-12 items-center">
                     <!-- Text Content -->
-                    <div class="space-y-8 order-2 md:order-1" data-aos="fade-right">
+                    <div class="space-y-8">
                         <div>
                             <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-6">
                                 Membangun Produk<br>
-                                <span class="text-gradient">& Pengalaman Digital</span>
+                                <span class="text-green-400">& Pengalaman Digital</span>
                             </h1>
                             <p class="text-xl text-gray-400 leading-relaxed mb-8">
                                 Halo, Saya <strong class="text-white">Ajat Sanjaya</strong>. Seorang pengembang otodidak yang berfokus pada penciptaan produk digital yang rapi, fungsional, dan berorientasi pada solusi.
@@ -201,38 +194,38 @@ a:focus-visible,button:focus-visible{outline:2px solid #4ade80;outline-offset:3p
                         </div>
                         
                         <div class="flex flex-col sm:flex-row gap-4">
-                            <a href="#project" class="bg-white text-black px-8 py-4 rounded-lg font-semibold hover:bg-gray-200 transition-all duration-300 flex items-center justify-center gap-2">
-                                LIHAT PROYEK
-                                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                            <a href="#project" class="bg-white text-black px-8 py-4 rounded-lg font-semibold hover:bg-gray-200 transition-colors flex items-center justify-center gap-2">
+                                Lihat Proyek
+                                <i aria-hidden="true" data-lucide="arrow-right" class="w-5 h-5"></i>
                             </a>
-                            <a href="#contact" class="border border-gray-700 text-white px-8 py-4 rounded-lg font-semibold hover:border-white transition-all duration-300 text-center">
-                                HUBUNGI SAYA
+                            <a href="#contact" class="border border-gray-700 text-white px-8 py-4 rounded-lg font-semibold hover:border-white transition-colors text-center">
+                                Hubungi Saya
                             </a>
                         </div>
 
                         <!-- Stats Kecil -->
                         <div class="pt-8 flex gap-8 border-t border-gray-800 mt-8">
                             <div>
-                                <p class="text-2xl font-bold text-white">100%</p>
+                                <p class="text-2xl font-bold text-white tabular">100%</p>
                                 <p class="text-xs text-gray-400 uppercase tracking-wider">Otodidak</p>
                             </div>
                             <div>
-                                <p class="text-2xl font-bold text-white">3</p>
+                                <p class="text-2xl font-bold text-white tabular">4</p>
                                 <p class="text-xs text-gray-400 uppercase tracking-wider">Bahasa Pemrograman</p>
                             </div>
                             <div>
-                                <p class="text-2xl font-bold text-white">AI</p>
+                                <p class="text-2xl font-bold text-white tabular">AI</p>
                                 <p class="text-xs text-gray-400 uppercase tracking-wider">Workflow</p>
                             </div>
                         </div>
                     </div>
                     
                     <!-- Gambar profil -->
-                    <div class="relative order-1 md:order-2" data-aos="fade-left">
+                    <div class="relative">
                         <div class="img-container bg-gray-900 aspect-[3/4] w-full max-w-md mx-auto">
-                            <img src="./assets/profile.png" 
+                            <img src="./assets/profile.webp" width="1122" height="1402" fetchpriority="high"
                                  alt="Ajat Sanjaya Profile" 
-                                 class="w-full h-full object-cover opacity-90 hover:opacity-100 transition duration-500">
+                                 class="w-full h-full object-cover opacity-90 hover:opacity-100 transition">
                             
                             <!-- Overlay Text di Bawah Foto -->
                             <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black via-black/80 to-transparent">
@@ -247,14 +240,14 @@ a:focus-visible,button:focus-visible{outline:2px solid #4ade80;outline-offset:3p
 
             <!-- ABOUT SECTION -->
             <section id="about" class="py-20">
-                <h2 class="text-4xl font-bold mb-12 flex items-center" data-aos="fade-up">
-                    <span class="text-green-400 mr-2 font-mono text-2xl">01.</span> Tentang Saya
+                <h2 class="text-4xl font-bold mb-12 flex items-center">
+                    Tentang Saya
                 </h2>
                 
                 <div class="grid md:grid-cols-2 gap-12 items-start">
-                    <div data-aos="fade-up" data-aos-delay="100">
+                    <div>
                         <h3 class="text-2xl font-bold text-white mb-4">Dari lapangan, ke baris kode.</h3>
-                        <p class="text-lg text-gray-400 mb-2 font-mono text-sm text-green-400">Petani · Teknisi · Developer</p>
+                        <p class="mb-2 font-mono text-sm text-green-400">Petani · Teknisi · Developer</p>
                         <div class="space-y-4 text-gray-400 leading-relaxed mt-6">
                             <p>
                                 Perjalanan saya dimulai bukan dari ruang kelas formal, melainkan dari sawah dan bengkel. Sebagai petani dan teknisi otodidak, saya belajar bahwa masalah nyata jarang punya solusi instan — ia butuh pengamatan, kesabaran, dan keberanian untuk mencoba.
@@ -265,22 +258,22 @@ a:focus-visible,button:focus-visible{outline:2px solid #4ade80;outline-offset:3p
                         </div>
                     </div>
                     
-                    <div class="space-y-4" data-aos="fade-up" data-aos-delay="200">
-                        <div class="bg-gray-900/50 border border-gray-800 p-6 rounded-lg hover:border-green-400/50 transition duration-300">
+                    <div class="space-y-6">
+                        <div class="border-t border-gray-800 pt-5">
                             <h4 class="font-bold text-white mb-2 flex items-center gap-2">
-                                <i data-lucide="lightbulb" class="w-5 h-5 text-green-400"></i> Filosofi
+                                <i aria-hidden="true" data-lucide="lightbulb" class="w-5 h-5 text-green-400"></i> Filosofi
                             </h4>
                             <p class="text-gray-400 text-sm">Aplikasi yang baik lahir dari melihat langsung cara orang bekerja, seperti pemilik toko yang dulu saya amati saat membuat NatunaPOS.</p>
                         </div>
-                        <div class="bg-gray-900/50 border border-gray-800 p-6 rounded-lg hover:border-green-400/50 transition duration-300">
+                        <div class="border-t border-gray-800 pt-5">
                             <h4 class="font-bold text-white mb-2 flex items-center gap-2">
-                                <i data-lucide="zap" class="w-5 h-5 text-green-400"></i> Keunikan
+                                <i aria-hidden="true" data-lucide="zap" class="w-5 h-5 text-green-400"></i> Keunikan
                             </h4>
                             <p class="text-gray-400 text-sm">Dari memperbaiki CCTV dan pompa air: cari sumber masalah dulu, uji satu per satu, lalu pastikan hasilnya benar sebelum dianggap selesai.</p>
                         </div>
-                        <div class="bg-gray-900/50 border border-gray-800 p-6 rounded-lg hover:border-green-400/50 transition duration-300">
+                        <div class="border-t border-gray-800 pt-5">
                             <h4 class="font-bold text-white mb-2 flex items-center gap-2">
-                                <i data-lucide="graduation-cap" class="w-5 h-5 text-green-400"></i> Pendidikan
+                                <i aria-hidden="true" data-lucide="graduation-cap" class="w-5 h-5 text-green-400"></i> Pendidikan
                             </h4>
                             <p class="text-gray-400 text-sm">Belajar mandiri lewat proyek nyata, dari aplikasi kasir untuk UMKM sampai eksperimen dengan AI Agent.</p>
                         </div>
@@ -290,18 +283,17 @@ a:focus-visible,button:focus-visible{outline:2px solid #4ade80;outline-offset:3p
 
             <!-- STACK SECTION -->
             <section id="stack" class="py-20">
-                <h2 class="text-4xl font-bold mb-4" data-aos="fade-up">
-                    <span class="text-green-400 mr-2 font-mono text-2xl">02.</span> Keahlian
+                <h2 class="text-4xl font-bold mb-4">
+                    Keahlian
                 </h2>
-                <p class="text-gray-400 mb-12 max-w-2xl" data-aos="fade-up" data-aos-delay="100">
+                <p class="text-gray-400 mb-12 max-w-2xl">
                     Tech Stack & Kapabilitas — Kombinasi alat yang terus berkembang, dipilih berdasarkan kebutuhan nyata di lapangan.
                 </p>
                 
                 <div class="grid md:grid-cols-3 gap-8">
                     <!-- Primary -->
-                    <div class="bg-gray-900/30 border border-gray-800 p-6 rounded-xl hover:-translate-y-2 transition duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-gray-900/30 border border-gray-800 p-6 rounded-xl">
                         <div class="flex items-center mb-4">
-                            <span class="text-green-400 font-mono text-sm mr-2">01.</span>
                             <h3 class="text-xl font-bold text-white">Primary · Expert</h3>
                         </div>
                         <p class="text-gray-400 text-sm mb-6">Produksi Harian — Stack utama untuk pengiriman produk.</p>
@@ -324,9 +316,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #4ade80;outline-offset:3p
                     </div>
 
                     <!-- Growing -->
-                    <div class="bg-gray-900/30 border border-gray-800 p-6 rounded-xl hover:-translate-y-2 transition duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <div class="bg-gray-900/30 border border-gray-800 p-6 rounded-xl">
                         <div class="flex items-center mb-4">
-                            <span class="text-green-400 font-mono text-sm mr-2">02.</span>
                             <h3 class="text-xl font-bold text-white">Belajar · Uji Coba</h3>
                         </div>
                         <p class="text-gray-400 text-sm mb-6">Sedang dipelajari dan diuji coba di proyek kecil.</p>
@@ -349,15 +340,14 @@ a:focus-visible,button:focus-visible{outline:2px solid #4ade80;outline-offset:3p
                     </div>
 
                     <!-- Tools -->
-                    <div class="bg-gray-900/30 border border-gray-800 p-6 rounded-xl hover:-translate-y-2 transition duration-300" data-aos="fade-up" data-aos-delay="400">
+                    <div class="bg-gray-900/30 border border-gray-800 p-6 rounded-xl">
                         <div class="flex items-center mb-4">
-                            <span class="text-green-400 font-mono text-sm mr-2">03.</span>
                             <h3 class="text-xl font-bold text-white">Tools · Workflow</h3>
                         </div>
                         <p class="text-gray-400 text-sm mb-6">Alat Sehari-hari — Efisiensi lewat otomatisasi & AI.</p>
                         <div class="space-y-3">
                             <div class="flex items-center gap-3 p-3 bg-black rounded border border-gray-800">
-                                <img src="./assets/dsh-go.png" alt="DSH Go logo" class="w-8 h-8 rounded object-cover">
+                                <img src="./assets/dsh-go.png" width="256" height="256" loading="lazy" alt="DSH Go logo" class="w-8 h-8 rounded object-cover">
                                 <div>
                                     <p class="font-bold text-white text-sm">AI Agents</p>
                                     <p class="text-xs text-gray-400">DSH Go · Pair-programming</p>
@@ -391,23 +381,23 @@ a:focus-visible,button:focus-visible{outline:2px solid #4ade80;outline-offset:3p
 
             <!-- PROJECT SECTION (NatunaPOS) -->
             <section id="project" class="py-20">
-                <h2 class="text-4xl font-bold mb-12" data-aos="fade-up">
-                    <span class="text-green-400 mr-2 font-mono text-2xl">03.</span> Studi Kasus
+                <h2 class="text-4xl font-bold mb-12">
+                    Proyek
                 </h2>
                 
-                <div class="bg-gray-900/30 border border-gray-800 rounded-2xl overflow-hidden hover:border-green-400/50 transition duration-500 group" data-aos="fade-up">
+                <div class="bg-gray-900/30 border border-gray-800 rounded-2xl overflow-hidden hover:border-green-400/50 transition group">
                     <div class="grid md:grid-cols-2">
                         <!-- Image Area -->
                         <div class="h-64 md:h-auto bg-black relative overflow-hidden">
-                            <img src="./assets/ss.jpg" 
+                            <img src="./assets/ss.jpg" width="1080" height="2400" loading="lazy"
                                  alt="NatunaPOS Screenshot" 
-                                 class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition duration-700">
+                                 class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition">
                             <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
                         </div>
                         
                         <!-- Content -->
                         <div class="p-8 md:p-12 flex flex-col justify-center">
-                            <p class="text-green-400 font-mono text-sm mb-2">Case Study <span class="status-badge">Dalam pengembangan lanjut</span></p>
+                            <p class="mb-2"><span class="status-badge">Dalam pengembangan lanjut</span></p>
                             <h3 class="text-3xl font-bold text-white mb-2">NatunaPOS</h3>
                             <p class="text-gray-400 text-sm mb-6 italic">Sistem Kasir Offline-First untuk UMKM</p>
                             
@@ -440,10 +430,10 @@ a:focus-visible,button:focus-visible{outline:2px solid #4ade80;outline-offset:3p
                             
                             <div class="flex gap-6">
                                 <a href="https://github.com/ajat888/NatunaPOS" target="_blank" rel="noopener" class="text-white hover:text-green-400 transition-colors flex items-center gap-2 font-semibold">
-                                    <i data-lucide="github" class="w-5 h-5"></i> View Code
+                                    <i aria-hidden="true" data-lucide="github" class="w-5 h-5"></i> View Code
                                 </a>
                                 <a href="#contact" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2">
-                                    Minta Demo <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                    Minta Demo <i aria-hidden="true" data-lucide="arrow-right" class="w-4 h-4"></i>
                                 </a>
                             </div>
                         </div>
@@ -456,49 +446,49 @@ a:focus-visible,button:focus-visible{outline:2px solid #4ade80;outline-offset:3p
                     <div class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory md:grid md:grid-cols-3 lg:grid-cols-4 md:overflow-visible">
                         <a href="./assets/natunapos-beranda.jpg" target="_blank" rel="noopener" class="shrink-0 w-56 md:w-auto group" aria-label="Buka Beranda ukuran penuh">
                             <div class="bg-black border border-gray-800 rounded-xl overflow-hidden">
-                                <img src="./assets/natunapos-beranda.jpg" alt="NatunaPOS - Beranda" loading="lazy" class="w-full h-auto block group-hover:opacity-90 transition">
+                                <img src="./assets/natunapos-beranda.jpg" width="729" height="2576" alt="NatunaPOS - Beranda" loading="lazy" class="w-full h-auto block group-hover:opacity-90 transition">
                             </div>
                             <p class="text-white font-bold text-sm mt-3">Beranda</p>
                             <p class="text-gray-400 text-xs">Ringkasan uang masuk, keluar, dan target biaya tetap harian</p>
                         </a>
                         <a href="./assets/natunapos-kasir.jpg" target="_blank" rel="noopener" class="shrink-0 w-56 md:w-auto group" aria-label="Buka Kasir ukuran penuh">
                             <div class="bg-black border border-gray-800 rounded-xl overflow-hidden">
-                                <img src="./assets/natunapos-kasir.jpg" alt="NatunaPOS - Kasir" loading="lazy" class="w-full h-auto block group-hover:opacity-90 transition">
+                                <img src="./assets/natunapos-kasir.jpg" width="800" height="1777" alt="NatunaPOS - Kasir" loading="lazy" class="w-full h-auto block group-hover:opacity-90 transition">
                             </div>
                             <p class="text-white font-bold text-sm mt-3">Kasir</p>
                             <p class="text-gray-400 text-xs">Pilih meja atau take away untuk mulai membuat pesanan</p>
                         </a>
                         <a href="./assets/natunapos-pengeluaran.jpg" target="_blank" rel="noopener" class="shrink-0 w-56 md:w-auto group" aria-label="Buka Pengeluaran ukuran penuh">
                             <div class="bg-black border border-gray-800 rounded-xl overflow-hidden">
-                                <img src="./assets/natunapos-pengeluaran.jpg" alt="NatunaPOS - Pengeluaran" loading="lazy" class="w-full h-auto block group-hover:opacity-90 transition">
+                                <img src="./assets/natunapos-pengeluaran.jpg" width="800" height="1777" alt="NatunaPOS - Pengeluaran" loading="lazy" class="w-full h-auto block group-hover:opacity-90 transition">
                             </div>
                             <p class="text-white font-bold text-sm mt-3">Pengeluaran</p>
                             <p class="text-gray-400 text-xs">Catat biaya operasional harian langsung dari kasir</p>
                         </a>
                         <a href="./assets/natunapos-riwayat.jpg" target="_blank" rel="noopener" class="shrink-0 w-56 md:w-auto group" aria-label="Buka Riwayat ukuran penuh">
                             <div class="bg-black border border-gray-800 rounded-xl overflow-hidden">
-                                <img src="./assets/natunapos-riwayat.jpg" alt="NatunaPOS - Riwayat" loading="lazy" class="w-full h-auto block group-hover:opacity-90 transition">
+                                <img src="./assets/natunapos-riwayat.jpg" width="800" height="1870" alt="NatunaPOS - Riwayat" loading="lazy" class="w-full h-auto block group-hover:opacity-90 transition">
                             </div>
                             <p class="text-white font-bold text-sm mt-3">Riwayat</p>
                             <p class="text-gray-400 text-xs">Daftar penjualan dan pengeluaran per hari, lengkap dengan nomor nota</p>
                         </a>
                         <a href="./assets/natunapos-laporan.jpg" target="_blank" rel="noopener" class="shrink-0 w-56 md:w-auto group" aria-label="Buka Laporan ukuran penuh">
                             <div class="bg-black border border-gray-800 rounded-xl overflow-hidden">
-                                <img src="./assets/natunapos-laporan.jpg" alt="NatunaPOS - Laporan" loading="lazy" class="w-full h-auto block group-hover:opacity-90 transition">
+                                <img src="./assets/natunapos-laporan.jpg" width="800" height="2494" alt="NatunaPOS - Laporan" loading="lazy" class="w-full h-auto block group-hover:opacity-90 transition">
                             </div>
                             <p class="text-white font-bold text-sm mt-3">Laporan</p>
                             <p class="text-gray-400 text-xs">Pantau sisa uang dan perkiraan penjualan agar impas</p>
                         </a>
                         <a href="./assets/natunapos-void-order.jpg" target="_blank" rel="noopener" class="shrink-0 w-56 md:w-auto group" aria-label="Buka Void Open Order ukuran penuh">
                             <div class="bg-black border border-gray-800 rounded-xl overflow-hidden">
-                                <img src="./assets/natunapos-void-order.jpg" alt="NatunaPOS - Void Open Order" loading="lazy" class="w-full h-auto block group-hover:opacity-90 transition">
+                                <img src="./assets/natunapos-void-order.jpg" width="800" height="1777" alt="NatunaPOS - Void Open Order" loading="lazy" class="w-full h-auto block group-hover:opacity-90 transition">
                             </div>
                             <p class="text-white font-bold text-sm mt-3">Void Open Order</p>
                             <p class="text-gray-400 text-xs">Lihat dan batalkan pesanan yang masih terbuka di meja</p>
                         </a>
                         <a href="./assets/natunapos-pengaturan.jpg" target="_blank" rel="noopener" class="shrink-0 w-56 md:w-auto group" aria-label="Buka Pengaturan ukuran penuh">
                             <div class="bg-black border border-gray-800 rounded-xl overflow-hidden">
-                                <img src="./assets/natunapos-pengaturan.jpg" alt="NatunaPOS - Pengaturan" loading="lazy" class="w-full h-auto block group-hover:opacity-90 transition">
+                                <img src="./assets/natunapos-pengaturan.jpg" width="800" height="2081" alt="NatunaPOS - Pengaturan" loading="lazy" class="w-full h-auto block group-hover:opacity-90 transition">
                             </div>
                             <p class="text-white font-bold text-sm mt-3">Pengaturan</p>
                             <p class="text-gray-400 text-xs">Atur info toko, printer, pajak, dan diskon otomatis</p>
@@ -509,39 +499,39 @@ a:focus-visible,button:focus-visible{outline:2px solid #4ade80;outline-offset:3p
 
             <!-- SERVICES SECTION -->
             <section id="services" class="py-20">
-                <h2 class="text-4xl font-bold mb-4" data-aos="fade-up">
-                    <span class="text-green-400 mr-2 font-mono text-2xl">04.</span> Layanan
+                <h2 class="text-4xl font-bold mb-4">
+                    Layanan
                 </h2>
-                <p class="text-gray-400 mb-12 max-w-2xl" data-aos="fade-up" data-aos-delay="100">
+                <p class="text-gray-400 mb-12 max-w-2xl">
                     Untuk usaha yang butuh aplikasi, otomatisasi, atau sekadar arah digital yang jelas.
                 </p>
                 
                 <div class="grid md:grid-cols-3 gap-6 mb-16">
-                    <div class="bg-gray-900/30 border border-gray-800 p-6 rounded-xl hover:border-green-400 transition duration-300" data-aos="fade-up" data-aos-delay="200">
-                        <div class="text-green-400 mb-4"><i data-lucide="smartphone" class="w-8 h-8"></i></div>
+                    <div class="border-t border-gray-800 pt-6">
+                        <div class="text-green-400 mb-4"><i aria-hidden="true" data-lucide="smartphone" class="w-8 h-8"></i></div>
                         <h3 class="text-xl font-bold text-white mb-3">Pengembangan Aplikasi Mobile</h3>
                         <p class="text-gray-400 text-sm">Aplikasi Flutter untuk Android dan iOS dari satu basis kode, dari konsep sampai siap dipakai di lapangan.</p>
                     </div>
                     
-                    <div class="bg-gray-900/30 border border-gray-800 p-6 rounded-xl hover:border-green-400 transition duration-300" data-aos="fade-up" data-aos-delay="300">
-                        <div class="text-green-400 mb-4"><i data-lucide="bot" class="w-8 h-8"></i></div>
+                    <div class="border-t border-gray-800 pt-6">
+                        <div class="text-green-400 mb-4"><i aria-hidden="true" data-lucide="bot" class="w-8 h-8"></i></div>
                         <h3 class="text-xl font-bold text-white mb-3">Integrasi AI & Otomatisasi</h3>
                         <p class="text-gray-400 text-sm">Menghubungkan AI Agent ke alur kerja yang sudah ada, supaya pekerjaan berulang bisa berjalan otomatis.</p>
                     </div>
                     
-                    <div class="bg-gray-900/30 border border-gray-800 p-6 rounded-xl hover:border-green-400 transition duration-300" data-aos="fade-up" data-aos-delay="400">
-                        <div class="text-green-400 mb-4"><i data-lucide="briefcase" class="w-8 h-8"></i></div>
+                    <div class="border-t border-gray-800 pt-6">
+                        <div class="text-green-400 mb-4"><i aria-hidden="true" data-lucide="briefcase" class="w-8 h-8"></i></div>
                         <h3 class="text-xl font-bold text-white mb-3">Konsultasi Digital UMKM</h3>
                         <p class="text-gray-400 text-sm">Membantu usaha kecil memilih solusi digital yang sederhana dan sesuai anggaran, tanpa istilah teknis yang rumit.</p>
                     </div>
                 </div>
 
                 <!-- Workflow Steps -->
-                <div class="bg-black border border-gray-800 p-8 rounded-2xl" data-aos="fade-up">
+                <div class="border-t border-gray-800 pt-12">
                     <h3 class="text-2xl font-bold text-white mb-8 text-center">Metode Kerja</h3>
                     <div class="grid md:grid-cols-4 gap-8">
                         <div class="text-center relative">
-                            <div class="w-12 h-12 bg-green-400 text-black font-bold rounded-full flex items-center justify-center mx-auto mb-4 text-lg shadow-[0_0_15px_rgba(74,222,128,0.4)]">1</div>
+                            <div class="w-12 h-12 bg-green-400 text-black font-bold rounded-full flex items-center justify-center mx-auto mb-4 text-lg">1</div>
                             <h4 class="font-bold text-white mb-2">Konsultasi</h4>
                             <p class="text-gray-400 text-xs">Duduk bersama pemilik usaha dan staf, lihat cara kerja mereka sekarang sebelum menulis kode.</p>
                         </div>
@@ -566,20 +556,19 @@ a:focus-visible,button:focus-visible{outline:2px solid #4ade80;outline-offset:3p
 
             <!-- CONTACT SECTION -->
             <section id="contact" class="py-20 text-center">
-                <div class="max-w-2xl mx-auto" data-aos="zoom-in">
-                    <p class="text-green-400 font-mono mb-4">05. Kontak</p>
+                <div class="max-w-2xl mx-auto">
                     <h2 class="text-4xl md:text-5xl font-bold mb-6">Siap mewujudkan ide digital Anda?</h2>
                     <p class="text-gray-400 mb-10 text-lg">
                         Ceritakan masalah bisnis Anda. Saya akan bantu petakan solusi yang paling pragmatis — tanpa biaya konsultasi awal.
                     </p>
                     <div class="flex flex-col md:flex-row justify-center gap-4">
-                        <a href="https://wa.me/6281340082358" target="_blank" rel="noopener" class="bg-green-400 text-black px-8 py-4 rounded-lg font-bold hover:bg-green-500 transition transform hover:-translate-y-1 shadow-[0_0_20px_rgba(74,222,128,0.3)]">
+                        <a href="https://wa.me/6281340082358" target="_blank" rel="noopener" class="bg-green-400 text-black px-8 py-4 rounded-lg font-bold hover:bg-green-500 transition">
                             WhatsApp Business
                         </a>
-                        <a href="mailto:ajatsanjaya920@gmail.com" class="border border-gray-700 px-8 py-4 rounded-lg font-bold hover:border-white hover:text-white transition transform hover:-translate-y-1">
+                        <a href="mailto:ajatsanjaya920@gmail.com" class="border border-gray-700 px-8 py-4 rounded-lg font-bold hover:border-white hover:text-white transition">
                             Email
                         </a>
-                        <a href="https://github.com/ajat888" target="_blank" rel="noopener" class="border border-gray-700 px-8 py-4 rounded-lg font-bold hover:border-white hover:text-white transition transform hover:-translate-y-1">
+                        <a href="https://github.com/ajat888" target="_blank" rel="noopener" class="border border-gray-700 px-8 py-4 rounded-lg font-bold hover:border-white hover:text-white transition">
                             GitHub
                         </a>
                     </div>
@@ -597,35 +586,33 @@ a:focus-visible,button:focus-visible{outline:2px solid #4ade80;outline-offset:3p
     </footer>
 
     <!-- Scripts -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         function safeIcons() { if (window.lucide) window.lucide.createIcons(); }
         // Init Icons
         safeIcons();
         document.getElementById('year').textContent = new Date().getFullYear();
         
-        // Init Animations
-        if (window.AOS) AOS.init({
-            once: true,
-            offset: 100,
-            duration: 800,
-            easing: 'ease-out-cubic',
-        });
 (function () {
     const menuBtn = document.getElementById('menuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     menuBtn.addEventListener('click', () => {
         const open = mobileMenu.classList.toggle('is-open');
         menuBtn.setAttribute('aria-expanded', String(open));
-        menuBtn.innerHTML = '<i data-lucide="' + (open ? 'x' : 'menu') + '" class="w-5 h-5"></i>';
+        menuBtn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+        menuBtn.innerHTML = '<i aria-hidden="true" data-lucide="' + (open ? 'x' : 'menu') + '" class="w-5 h-5"></i>';
         safeIcons();
     });
-    mobileMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+    const closeMenu = () => {
         mobileMenu.classList.remove('is-open');
         menuBtn.setAttribute('aria-expanded', 'false');
-        menuBtn.innerHTML = '<i data-lucide="menu" class="w-5 h-5"></i>';
+        menuBtn.setAttribute('aria-label', 'Buka menu');
+        menuBtn.innerHTML = '<i aria-hidden="true" data-lucide="menu" class="w-5 h-5"></i>';
         safeIcons();
-    }));
+    };
+    mobileMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) { closeMenu(); menuBtn.focus(); }
+    });
 })();
 
 (function () {
@@ -641,6 +628,21 @@ a:focus-visible,button:focus-visible{outline:2px solid #4ade80;outline-offset:3p
         }
         lastY = y;
     }, { passive: true });
+
+    nav.addEventListener('focusin', () => { nav.style.transform = 'translateY(0)'; });
+
+    const links = [...document.querySelectorAll('.site-nav a[href^="#"]')].filter((a) => a.getAttribute('href') !== '#');
+    const setActive = (id) => links.forEach((a) => {
+        if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+    });
+    const spy = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['about', 'stack', 'project', 'services', 'contact'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) spy.observe(el);
+    });
 })();
     </script>
 </body>
