@@ -652,7 +652,7 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     nav.addEventListener('focusin', () => { nav.style.transform = 'translateY(0)'; });
 
     if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
-        const targets = [...document.querySelectorAll('main > div > section:not(#top), main > div > section > h2')].filter((el) => !el.closest('#project') || el.tagName === 'SECTION');
+        const targets = document.querySelectorAll('main > div > section:not(#top)');
         const io = new IntersectionObserver((entries) => {
             entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
         }, { rootMargin: '0px 0px -8% 0px' });
