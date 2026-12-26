@@ -118,6 +118,8 @@ section[id]{scroll-margin-top:5rem}
 .pt-5{padding-top:1.25rem}
 .pt-6{padding-top:1.5rem}
 .pt-12{padding-top:3rem}
+.py-12{padding-top:3rem;padding-bottom:3rem}
+.pb-12{padding-bottom:3rem}
 .space-y-6>*+*{margin-top:1.5rem}
 h1,h2,h3{text-wrap:balance}
 .tabular{font-variant-numeric:tabular-nums}
