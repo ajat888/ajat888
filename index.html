@@ -135,6 +135,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #4ade80;outline-offset:3p
 .status-badge{display:inline-block;padding:2px 8px;border:1px solid #4b5563;border-radius:999px;color:#d1d5db;font-size:11px}
 .site-nav a[aria-current="true"]{color:#fff}
 section[id]{scroll-margin-top:5rem}
+.hero-grid{display:grid;gap:2rem}
+@media (min-width:768px){
+  .hero-grid{grid-template-columns:1fr 1fr;grid-template-areas:"copy photo" "actions photo";column-gap:3rem;row-gap:2rem;align-items:center}
+  .hero-copy{grid-area:copy;align-self:end}
+  .hero-photo{grid-area:photo;align-self:center}
+  .hero-actions{grid-area:actions;align-self:start}
+}
 .pt-5{padding-top:1.25rem}
 .pt-6{padding-top:1.5rem}
 .pt-12{padding-top:3rem}
@@ -183,20 +190,37 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
         <div class="max-w-6xl mx-auto px-6">
             
             <!-- HERO SECTION -->
-            <section class="flex items-center mb-8 pt-2" id="top">
-                <div class="grid md:grid-cols-2 gap-12 items-center">
-                    <!-- Text Content -->
-                    <div class="space-y-8">
-                        <div>
-                            <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-6">
-                                Membangun Produk<br>
-                                <span class="text-green-400">& Pengalaman Digital</span>
-                            </h1>
-                            <p class="text-xl text-gray-400 leading-relaxed mb-8">
-                                Halo, Saya <strong class="text-white">Ajat Sanjaya</strong>. Seorang pengembang otodidak yang berfokus pada penciptaan produk digital yang rapi, fungsional, dan berorientasi pada solusi.
-                            </p>
+            <section class="mb-8 pt-2" id="top">
+                <div class="hero-grid">
+                    <!-- Judul + intro -->
+                    <div class="hero-copy">
+                        <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-6">
+                            Membangun Produk<br>
+                            <span class="text-green-400">& Pengalaman Digital</span>
+                        </h1>
+                        <p class="text-xl text-gray-400 leading-relaxed">
+                            Halo, Saya <strong class="text-white">Ajat Sanjaya</strong>. Seorang pengembang otodidak yang berfokus pada penciptaan produk digital yang rapi, fungsional, dan berorientasi pada solusi.
+                        </p>
+                    </div>
+
+                    <!-- Gambar profil -->
+                    <div class="hero-photo">
+                        <div class="img-container bg-gray-900 aspect-[3/4] w-full max-w-md mx-auto">
+                            <img src="./assets/profile.webp" width="1122" height="1402" fetchpriority="high"
+                                 alt="Ajat Sanjaya Profile"
+                                 class="w-full h-full object-cover opacity-90 hover:opacity-100 transition">
+
+                            <!-- Overlay Text di Bawah Foto -->
+                            <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black via-black/80 to-transparent">
+                                <h3 class="text-2xl font-bold mb-1 tracking-wide">AJAT SANJAYA</h3>
+                                <p class="text-gray-300 text-sm">Flutter Developer & AI Enthusiast</p>
+                                <p class="text-gray-400 text-xs mt-1">Based in Kalimantan Barat</p>
+                            </div>
                         </div>
-                        
+                    </div>
+
+                    <!-- Tombol + stats -->
+                    <div class="hero-actions">
                         <div class="flex flex-col sm:flex-row gap-4">
                             <a href="#project" class="bg-white text-black px-8 py-4 rounded-lg font-semibold hover:bg-gray-200 transition-colors flex items-center justify-center gap-2">
                                 Lihat Proyek
@@ -220,22 +244,6 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
                             <div>
                                 <p class="text-2xl font-bold text-white tabular">AI</p>
                                 <p class="text-xs text-gray-400 uppercase tracking-wider">Workflow</p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Gambar profil -->
-                    <div class="relative">
-                        <div class="img-container bg-gray-900 aspect-[3/4] w-full max-w-md mx-auto">
-                            <img src="./assets/profile.webp" width="1122" height="1402" fetchpriority="high"
-                                 alt="Ajat Sanjaya Profile" 
-                                 class="w-full h-full object-cover opacity-90 hover:opacity-100 transition">
-                            
-                            <!-- Overlay Text di Bawah Foto -->
-                            <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black via-black/80 to-transparent">
-                                <h3 class="text-2xl font-bold mb-1 tracking-wide">AJAT SANJAYA</h3>
-                                <p class="text-gray-300 text-sm">Flutter Developer & AI Enthusiast</p>
-                                <p class="text-gray-400 text-xs mt-1">Based in Kalimantan Barat</p>
                             </div>
                         </div>
                     </div>
