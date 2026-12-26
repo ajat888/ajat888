@@ -104,7 +104,7 @@ html { overflow-x: hidden; }
 
 .skip-link{position:absolute;left:-9999px;top:8px;background:#4ade80;color:#000;padding:8px 12px;border-radius:6px;z-index:100;font-weight:600}
 .skip-link:focus{left:8px}
-a:focus-visible,button:focus-visible{outline:2px solid #4ade80;outline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #4ade80;outline-offset:3px}
 .status-badge{display:inline-block;padding:2px 8px;border:1px solid #4b5563;border-radius:999px;color:#d1d5db;font-size:11px}
 .site-nav a[aria-current="true"]{color:#fff}
 section[id]{scroll-margin-top:5rem}
@@ -136,3 +136,10 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* Galeri screenshot: lipat default, tombol native <details> */
+.gallery-toggle{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid #374151;border-radius:8px;color:#fff;font-size:.9rem;font-weight:600;cursor:pointer;list-style:none;user-select:none}
+.gallery-toggle::-webkit-details-marker{display:none}
+.gallery-toggle::before{content:"+";color:#4ade80;font-weight:700;width:1em;text-align:center}
+.gallery[open] .gallery-toggle::before{content:"\2212"}
+.gallery-toggle:hover{border-color:#4ade80}
